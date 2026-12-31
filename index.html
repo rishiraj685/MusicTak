@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave — Modern Music Streaming</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: {
+                            900: 'var(--bg-900)',
+                            800: 'var(--bg-800)',
+                            700: 'var(--bg-700)',
+                            600: 'var(--bg-600)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Theme CSS Custom Properties --- */
+        :root, [data-theme="midnight"] {
+            --bg-900: #09090b;
+            --bg-800: #121216;
+            --bg-700: #1c1c24;
+            --bg-600: #272732;
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent: #10b981;
+            --accent-hover: #34d399;
+            --accent-2: #8b5cf6;
+            --accent-glow: rgba(16, 185, 129, 0.45);
+            --header-bg: rgba(9, 9, 11, 0.55);
+            --header-scrolled: rgba(9, 9, 11, 0.85);
+            --pill-bg: rgba(255, 255, 255, 0.06);
+            --pill-hover-bg: rgba(255, 255, 255, 0.12);
+            --pill-text: #d4d4d8;
+            --pill-active-text: #ffffff;
+            --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+        }
+        [data-theme="ocean"] {
+            --bg-900: #04131d;
+            --bg-800: #081e2c;
+            --bg-700: #0e2c3e;
+            --bg-600: #163d54;
+            --text-primary: #e0f2fe;
+            --text-secondary: #7dd3fc;
+            --text-muted: #38bdf8;
+            --border-color: rgba(56, 189, 248, 0.15);
+            --accent: #06b6d4;
+            --accent-hover: #22d3ee;
+            --accent-2: #0284c7;
+            --accent-glow: rgba(6, 182, 212, 0.45);
+            --header-bg: rgba(4, 19, 29, 0.6);
+            --header-scrolled: rgba(4, 19, 29, 0.88);
+            --pill-bg: rgba(56, 189, 248, 0.08);
+            --pill-hover-bg: rgba(56, 189, 248, 0.16);
+            --pill-text: #bae6fd;
+            --pill-active-text: #ffffff;
+            --scrollbar-thumb: rgba(56, 189, 248, 0.22);
+        }
+        [data-theme="sunset"] {
+            --bg-900: #140c10;
+            --bg-800: #1f1217;
+            --bg-700: #2d1a21;
+            --bg-600: #3d242d;
+            --text-primary: #fff1f2;
+            --text-secondary: #fda4af;
+            --text-muted: #fb7185;
+            --border-color: rgba(251, 113, 133, 0.14);
+            --accent: #f97316;
+            --accent-hover: #fb923c;
+            --accent-2: #e11d48;
+            --accent-glow: rgba(249, 115, 22, 0.45);
+            --header-bg: rgba(20, 12, 16, 0.6);
+            --header-scrolled: rgba(20, 12, 16, 0.88);
+            --pill-bg: rgba(251, 113, 133, 0.08);
+            --pill-hover-bg: rgba(251, 113, 133, 0.16);
+            --pill-text: #fecdd3;
+            --pill-active-text: #ffffff;
+            --scrollbar-thumb: rgba(251, 146, 60, 0.22);
+        }
+        [data-theme="forest"] {
+            --bg-900: #09120d;
+            --bg-800: #101f17;
+            --bg-700: #182e22;
+            --bg-600: #224030;
+            --text-primary: #ecfdf5;
+            --text-secondary: #86efac;
+            --text-muted: #4ade80;
+            --border-color: rgba(74, 222, 128, 0.14);
+            --accent: #4ade80;
+            --accent-hover: #86efac;
+            --accent-2: #14b8a6;
+            --accent-glow: rgba(74, 222, 128, 0.4);
+            --header-bg: rgba(9, 18, 13, 0.6);
+            --header-scrolled: rgba(9, 18, 13, 0.88);
+            --pill-bg: rgba(74, 222, 128, 0.08);
+            --pill-hover-bg: rgba(74, 222, 128, 0.16);
+            --pill-text: #bbf7d0;
+            --pill-active-text: #ffffff;
+            --scrollbar-thumb: rgba(74, 222, 128, 0.2);
+        }
+        [data-theme="light"] {
+            --bg-900: #f4f5f7;
+            --bg-800: #ffffff;
+            --bg-700: #e9ecf0;
+            --bg-600: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: rgba(15, 23, 42, 0.1);
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-2: #10b981;
+            --accent-glow: rgba(99, 102, 241, 0.32);
+            --header-bg: rgba(255, 255, 255, 0.72);
+            --header-scrolled: rgba(255, 255, 255, 0.9);
+            --pill-bg: rgba(15, 23, 42, 0.06);
+            --pill-hover-bg: rgba(15, 23, 42, 0.11);
+            --pill-text: #334155;
+            --pill-active-text: #ffffff;
+            --scrollbar-thumb: rgba(15, 23, 42, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-900);
+            color: var(--text-primary);
+            transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+        }
+
+        /* Clean Light high-contrast overrides for content bar, pills, buttons, and cards */
+        [data-theme="light"] .text-white { color: #0f172a !important; }
+        [data-theme="light"] .text-zinc-100 { color: #0f172a !important; }
+        [data-theme="light"] .text-zinc-300 { color: #334155 !important; }
+        [data-theme="light"] .text-zinc-400 { color: #475569 !important; }
+        [data-theme="light"] .text-zinc-500 { color: #64748b !important; }
+        [data-theme="light"] .bg-white\/5 { background-color: rgba(15, 23, 42, 0.05) !important; }
+        [data-theme="light"] .bg-white\/10 { background-color: rgba(15, 23, 42, 0.08) !important; }
+        [data-theme="light"] .bg-white\/15 { background-color: rgba(15, 23, 42, 0.12) !important; }
+        [data-theme="light"] .bg-black\/40 { background-color: rgba(15, 23, 42, 0.08) !important; }
+        [data-theme="light"] .border-white\/5,
+        [data-theme="light"] .border-white\/10,
+        [data-theme="light"] .border-white\/15 { border-color: rgba(15, 23, 42, 0.12) !important; }
+
+        /* Keep hero banner, album art icons, and active filter pills crisp white in Light theme */
+        [data-theme="light"] #hero-banner .text-white,
+        [data-theme="light"] #hero-banner .text-zinc-300,
+        [data-theme="light"] .track-card .aspect-square .text-white\/90,
+        [data-theme="light"] .filter-pill.active,
+        [data-theme="light"] .filter-pill.active *,
+        [data-theme="light"] #np-cover .text-white\/95,
+        [data-theme="light"] #player-cover .text-white\/90 { color: #ffffff !important; }
+
+        /* Clean Light top header & scrolled frosted bar */
+        [data-theme="light"] #top-header {
+            background-color: var(--header-bg) !important;
+            border-bottom-color: var(--border-color) !important;
+        }
+        [data-theme="light"] #top-header.scrolled {
+            background-color: var(--header-scrolled) !important;
+            border-bottom-color: var(--border-color) !important;
+            box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.14) !important;
+        }
+
+        /* Clean Light search input */
+        [data-theme="light"] #search-input {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: rgba(15, 23, 42, 0.14) !important;
+        }
+        [data-theme="light"] #search-input::placeholder {
+            color: #64748b !important;
+        }
+
+        /* Clean Light bottom player play/pause button */
+        [data-theme="light"] #play-pause-btn {
+            background-color: var(--accent) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 20px -4px var(--accent-glow) !important;
+        }
+
+        /* Clean Light lyrics & Now Playing contrast */
+        [data-theme="light"] .lyric-line.active { color: #111827 !important; text-shadow: 0 0 18px var(--accent-glow); }
+        [data-theme="light"] #sync-lyrics-pill {
+            background-color: var(--accent) !important;
+            color: #ffffff !important;
+            box-shadow: 0 10px 25px -5px var(--accent-glow) !important;
+        }
+
+        /* Custom Scrollbar for sleek aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Refined smooth cubic-bezier easing */
+        .ease-spring {
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Sticky Header glass intensity on scroll (theme-aware) */
+        #top-header {
+            background-color: var(--header-bg);
+            border-bottom-color: var(--border-color);
+            transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+        }
+        #top-header.scrolled {
+            background-color: var(--header-scrolled);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom-color: var(--border-color);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Ripple / Press Micro-interaction */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+        }
+        .ripple-btn:active {
+            transform: scale(0.93);
+        }
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(0);
+            animation: ripple-expand 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+        @keyframes ripple-expand {
+            to {
+                transform: scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        /* Custom Range Slider Styling (Seek & Volume) */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--bg-600) var(--fill, 0%));
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 13px;
+            width: 13px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-top: -4px;
+            box-shadow: 0 0 12px var(--accent-glow);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
+        }
+        input[type="range"]:hover::-webkit-slider-thumb {
+            transform: scale(1.28);
+            background: var(--accent-hover);
+        }
+
+        /* Subtle equalizer bar animation for active playing track */
+        @keyframes eq-bounce {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 3px;
+            background-color: var(--accent);
+            border-radius: 2px;
+            animation: eq-bounce 0.8s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .paused .eq-bar {
+            animation-play-state: paused;
+            height: 4px;
+        }
+
+        /* Track card entrance animation */
+        @keyframes card-fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .track-card {
+            animation: card-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+        }
+        .track-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Now Playing Full-Screen Overlay Transitions */
+        #now-playing-view {
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+        }
+        #now-playing-view.np-hidden {
+            transform: translateY(100%) scale(0.98);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #now-playing-view.np-visible {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Ambient background crossfade layers */
+        .ambient-layer {
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Floating / Breathing Album Art when playing */
+        @keyframes art-breathe {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 40px -10px rgba(16, 185, 129, 0.22);
+            }
+            50% {
+                transform: translateY(-8px) scale(1.028);
+                box-shadow: 0 32px 70px -15px rgba(0, 0, 0, 0.75), 0 0 60px -6px rgba(16, 185, 129, 0.38);
+            }
+        }
+        .art-playing {
+            animation: art-breathe 4.2s ease-in-out infinite;
+        }
+        .art-paused {
+            transform: scale(0.94);
+            opacity: 0.9;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+
+        /* Live Synced Lyrics Styling */
+        .lyric-line {
+            transition: color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, text-shadow 0.35s ease;
+            transform-origin: left center;
+        }
+        .lyric-line.active {
+            color: #ffffff;
+            opacity: 1;
+            font-weight: 700;
+            transform: scale(1.06) translateX(6px);
+            text-shadow: 0 0 28px rgba(16, 185, 129, 0.48);
+        }
+        .lyric-line.past {
+            color: #a1a1aa;
+            opacity: 0.4;
+        }
+        .lyric-line.upcoming {
+            color: #d4d4d8;
+            opacity: 0.58;
+        }
+        .lyric-line:hover {
+            opacity: 0.96;
+            color: #6ee7b7;
+        }
+
+        /* Mask fade at top and bottom of scrollable lyrics container */
+        .lyrics-mask {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+
+        /* Toast Notifications */
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.94);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes toast-out {
+            to {
+                opacity: 0;
+                transform: translateY(10px) scale(0.95);
+            }
+        }
+        .toast-enter {
+            animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .toast-exit {
+            animation: toast-out 0.25s ease forwards;
+        }
+
+        /* Filter Pill active state (theme-aware) */
+        .filter-pill {
+            background-color: var(--pill-bg);
+            color: var(--pill-text);
+            border-color: var(--border-color);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .filter-pill:hover {
+            background-color: var(--pill-hover-bg);
+        }
+        .filter-pill.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: var(--pill-active-text);
+            font-weight: 700;
+            border-color: transparent;
+            box-shadow: 0 6px 18px -4px var(--accent-glow);
+        }
+
+        /* Theme Swatch Card */
+        .theme-swatch {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .theme-swatch:hover {
+            transform: translateY(-2px);
+        }
+        .theme-swatch.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        /* Floating seek timestamp tooltip */
+        #seek-tooltip {
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        /* Mini Queue Drawer */
+        #mini-queue-drawer {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+        #mini-queue-drawer.drawer-closed {
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mini-queue-drawer.drawer-open {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-surface-900 text-zinc-100 font-sans antialiased overflow-hidden selection:bg-purple-500/30 selection:text-purple-200">
+
+    <!-- Main App Shell -->
+    <div class="flex h-screen pb-24">
+        
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden lg:hidden transition-opacity" onclick="toggleSidebar()"></div>
+
+        <!-- Left Sidebar Navigation -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-surface-800/95 backdrop-blur-xl border-r border-white/5 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-spring pb-24 lg:pb-0">
+            <!-- Brand Logo -->
+            <div class="p-6 flex items-center justify-between">
+                <a href="#" onclick="switchView('home'); return false;" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-purple-500/20 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300">
+                        <i data-lucide="audio-waveform" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">SoundWave</span>
+                </a>
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 ripple-btn">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Main Nav Links -->
+            <nav class="px-3 space-y-1 flex-1 overflow-y-auto">
+                <button data-nav="home" onclick="switchView('home')" class="nav-btn ripple-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-white/10 text-white">
+                    <i data-lucide="home" class="w-5 h-5 text-emerald-400"></i>
+                    Home
+                </button>
+                <button data-nav="discover" onclick="switchView('discover')" class="nav-btn ripple-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                    Discover
+                </button>
+                <button data-nav="playlists" onclick="switchView('playlists')" class="nav-btn ripple-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    <i data-lucide="list-music" class="w-5 h-5"></i>
+                    Playlists
+                </button>
+                <button data-nav="favorites" onclick="switchView('favorites')" class="nav-btn ripple-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span class="flex-1 text-left">Favorites</span>
+                    <span id="fav-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-semibold">2</span>
+                </button>
+                <button data-nav="now-playing" onclick="openNowPlaying()" class="nav-btn ripple-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    <i data-lucide="mic-2" class="w-5 h-5 text-purple-400"></i>
+                    <span class="flex-1 text-left">Now Playing</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold uppercase tracking-wide">Lyrics</span>
+                </button>
+                <button data-nav="settings" onclick="toggleSettingsModal(true)" class="nav-btn ripple-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span class="flex-1 text-left">Settings</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-zinc-300 font-semibold uppercase tracking-wide">Themes</span>
+                </button>
+
+                <!-- Playlists Section -->
+                <div class="pt-6 pb-2 px-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Your Playlists</p>
+                </div>
+                <div class="space-y-1 px-1">
+                    <button onclick="selectGenrePill('Synthwave')" class="ripple-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500"></span>
+                        Neon Synth Nights
+                    </button>
+                    <button onclick="selectGenrePill('Lo-Fi')" class="ripple-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500"></span>
+                        Late Night Coding
+                    </button>
+                    <button onclick="selectGenrePill('Ambient')" class="ripple-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500"></span>
+                        Deep Focus Ambient
+                    </button>
+                </div>
+            </nav>
+
+            <!-- User Profile Mini Card -->
+            <div class="p-4 border-t border-white/5 space-y-2.5">
+                <button onclick="toggleShortcutsModal(true)" class="ripple-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 text-xs text-zinc-300 transition-colors">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="keyboard" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        Shortcuts
+                    </span>
+                    <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-white/10 text-[10px] font-mono text-zinc-400">?</kbd>
+                </button>
+                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-700/50 border border-white/5 cursor-pointer hover:bg-surface-700 transition-colors" onclick="toggleSettingsModal(true)" title="Open Settings">
+                    <div id="user-avatar-initials" class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 to-purple-500 flex items-center justify-center text-sm font-bold text-white shadow-inner">
+                        AR
+                    </div>
+                    <div class="overflow-hidden flex-1">
+                        <p id="sidebar-user-name" class="text-sm font-medium truncate">Alex Rivera</p>
+                        <p class="text-xs text-emerald-400 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Audio Ready
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-gradient-to-b from-surface-800/40 to-surface-900">
+            
+            <!-- Top Header Bar with Search (Scroll-Reactive Glassmorphism) -->
+            <header id="top-header" class="h-18 px-4 sm:px-8 py-4 flex items-center justify-between gap-4 border-b border-white/5 bg-surface-900/50 backdrop-blur-md sticky top-0 z-30">
+                <div class="flex items-center gap-3 flex-1 max-w-xl">
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-surface-800 border border-white/5 text-zinc-300 hover:text-white ripple-btn">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Real-time Search Input -->
+                    <div class="relative flex-1 group">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 group-focus-within:text-emerald-400 absolute left-4 top-1/2 -translate-y-1/2 transition-colors pointer-events-none z-20"></i>
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="Search tracks, artists, or genres... (press /)" 
+                            class="relative z-10 w-full bg-surface-800/90 border border-white/10 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl pl-11 pr-10 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-all cursor-text"
+                        >
+                        <button id="clear-search" onclick="clearSearch()" class="hidden z-20 absolute right-3 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-white rounded-full">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Header Actions -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleSettingsModal(true)" class="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 ripple-btn" title="Settings & Themes">
+                        <i data-lucide="palette" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+                        <span class="hidden sm:inline">Themes</span>
+                    </button>
+                    <button onclick="toggleShortcutsModal(true)" class="hidden sm:flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 ripple-btn" title="Keyboard Shortcuts">
+                        <i data-lucide="keyboard" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        <span>Keys</span>
+                    </button>
+                    <span class="hidden md:flex text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 items-center gap-2">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
+                        Web Audio Synth
+                    </span>
+                </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div id="browse-scroll" class="flex-1 overflow-y-auto px-4 sm:px-8 py-6 space-y-6 scroll-smooth">
+                
+                <!-- Dynamic Time-Based Greeting -->
+                <section id="greeting-section" onclick="toggleSettingsModal(true)" class="cursor-pointer group flex flex-col sm:flex-row sm:items-end justify-between gap-2" title="Click to customize your name & theme">
+                    <div>
+                        <h2 id="greeting-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2 flex-wrap">
+                            Good evening, <span id="greeting-username" class="underline decoration-dotted decoration-2 underline-offset-4 group-hover:opacity-80 transition-opacity" style="color: var(--accent);">Alex Rivera</span>
+                        </h2>
+                        <p id="greeting-subtitle" class="text-xs sm:text-sm text-zinc-400 mt-1">Ready for your next favorite track?</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400 group-hover:text-white transition-colors">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                        Personalize
+                    </span>
+                </section>
+
+                <!-- Featured Track Hero Banner -->
+                <section id="hero-banner" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-900/70 via-surface-800 to-emerald-900/50 border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl">
+                    <!-- Ambient Glow Blobs -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-purple-600/30 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 left-1/3 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                        <div class="space-y-4 max-w-xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-xs font-medium text-emerald-300">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                Featured Track
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                                Midnight Horizon
+                            </h1>
+                            <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                                Immerse yourself in lush analog synths and warm lo-fi rhythms crafted by <span class="text-white font-semibold">Luna Eclipse</span>.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="playTrack(0)" class="ripple-btn flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-surface-900 font-bold text-sm shadow-lg shadow-emerald-500/25 hover:scale-[1.03] transition-all">
+                                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                    Play Now
+                                </button>
+                                <button onclick="toggleLike(0, event)" id="hero-like-btn" class="ripple-btn flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-sm font-medium transition-all">
+                                    <i data-lucide="heart" class="w-4 h-4"></i>
+                                    Favorite
+                                </button>
+                                <button onclick="openNowPlaying()" class="ripple-btn flex items-center gap-2 px-4 py-3 rounded-2xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/30 text-purple-200 text-sm font-medium transition-all">
+                                    <i data-lucide="mic-2" class="w-4 h-4"></i>
+                                    Lyrics
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Stylish CSS Gradient Art Card -->
+                        <div onclick="playTrack(0); openNowPlaying();" class="hidden md:flex w-44 h-44 lg:w-52 lg:h-52 rounded-2xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-emerald-400 p-[1px] shadow-2xl shadow-purple-500/20 rotate-2 hover:rotate-0 hover:scale-105 cursor-pointer transition-all duration-500 ease-spring shrink-0">
+                            <div class="w-full h-full rounded-2xl bg-gradient-to-br from-purple-900/90 via-indigo-900/80 to-emerald-900/90 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.2),transparent_60%)]"></div>
+                                <i data-lucide="disc-3" class="w-20 h-20 text-white/90 animate-[spin_10s_linear_infinite]"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interactive Mood / Genre Filter Pills -->
+                <section class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="filter-pills-bar">
+                    <button data-filter="All" onclick="selectGenrePill('All')" class="filter-pill active ripple-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 whitespace-nowrap">
+                        All Tracks
+                    </button>
+                    <button data-filter="Synthwave" onclick="selectGenrePill('Synthwave')" class="filter-pill ripple-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 whitespace-nowrap">
+                        Synthwave
+                    </button>
+                    <button data-filter="Lo-Fi" onclick="selectGenrePill('Lo-Fi')" class="filter-pill ripple-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 whitespace-nowrap">
+                        Lo-Fi
+                    </button>
+                    <button data-filter="Ambient" onclick="selectGenrePill('Ambient')" class="filter-pill ripple-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 whitespace-nowrap">
+                        Ambient
+                    </button>
+                    <button data-filter="Favorites" onclick="selectGenrePill('Favorites')" class="filter-pill ripple-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 whitespace-nowrap flex items-center gap-1.5">
+                        <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                        Favorites
+                    </button>
+                </section>
+
+                <!-- Tracks Grid Section -->
+                <section>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h2 id="section-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Curated Tracks</h2>
+                            <p id="section-subtitle" class="text-xs sm:text-sm text-zinc-400 mt-0.5">Hover any card for quick actions • Click to stream</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="track-count" class="text-xs text-zinc-400 px-3 py-1 rounded-full bg-surface-800 border border-white/5">8 tracks</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Track Grid -->
+                    <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                        <!-- Track cards injected via JavaScript -->
+                    </div>
+
+                    <!-- Empty State for Search / Favorites -->
+                    <div id="empty-state" class="hidden py-16 text-center space-y-3 bg-surface-800/40 rounded-3xl border border-dashed border-white/10">
+                        <div class="w-12 h-12 rounded-2xl bg-surface-700 mx-auto flex items-center justify-center text-zinc-400">
+                            <i data-lucide="music" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-white">No tracks found</h3>
+                        <p class="text-sm text-zinc-400 max-w-xs mx-auto">Try clearing your search filter or exploring all tracks in Home.</p>
+                        <button onclick="resetFilters()" class="ripple-btn mt-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors">
+                            Show All Tracks
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dedicated Full-Screen Now Playing Page with Live Synced Lyrics -->
+    <section id="now-playing-view" class="fixed inset-0 bottom-24 z-40 bg-surface-900 overflow-hidden np-hidden flex flex-col">
+        <!-- Crossfading Dynamic Blurred Ambient Background Glow -->
+        <div id="np-ambient-bg-a" class="ambient-layer absolute inset-0 bg-gradient-to-br from-purple-600 via-fuchsia-600 to-emerald-500 opacity-30 blur-3xl scale-125 pointer-events-none"></div>
+        <div id="np-ambient-bg-b" class="ambient-layer absolute inset-0 bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-700 opacity-0 blur-3xl scale-125 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface-900 via-surface-900/72 to-surface-900/45 pointer-events-none"></div>
+
+        <!-- Top Bar -->
+        <div class="relative z-10 flex items-center justify-between px-4 sm:px-8 py-4 border-b border-white/5 shrink-0">
+            <button onclick="closeNowPlaying()" class="ripple-btn flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-medium text-white">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                <span>Back to Browse</span>
+            </button>
+
+            <div class="hidden sm:flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Now Playing
+            </div>
+
+            <!-- Lyrics / Up Next Segmented Toggle -->
+            <div class="flex items-center p-1 rounded-xl bg-black/40 border border-white/10">
+                <button id="tab-lyrics" onclick="switchNpTab('lyrics')" class="ripple-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/15 text-white">
+                    Lyrics
+                </button>
+                <button id="tab-queue" onclick="switchNpTab('queue')" class="ripple-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white">
+                    Up Next (<span id="queue-tab-count">8</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Split Two-Column Layout (Stacks on Mobile) -->
+        <div class="relative z-10 flex-1 overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 px-4 sm:px-8 lg:px-12 py-6 lg:py-8 items-center">
+            
+            <!-- Left Column: Large Album Art, Track Info, Canvas Visualizer -->
+            <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left justify-center max-w-md mx-auto lg:mx-0 w-full">
+                <!-- Album Cover with breathing/floating animation -->
+                <div id="np-cover" class="art-paused w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-3xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-emerald-500 flex items-center justify-center shadow-2xl shadow-black/60 border border-white/15 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.28),transparent_60%)]"></div>
+                    <i id="np-cover-icon" data-lucide="moon-star" class="w-24 h-24 sm:w-28 sm:h-28 text-white/95 drop-shadow-lg"></i>
+                </div>
+
+                <!-- Track Metadata & Favorite -->
+                <div class="w-full mt-6 flex items-start justify-between gap-4">
+                    <div class="min-w-0 flex-1">
+                        <span id="np-genre" class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 mb-2">Synthwave</span>
+                        <h2 id="np-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight truncate">Midnight Horizon</h2>
+                        <p id="np-artist" class="text-sm sm:text-base text-zinc-300 mt-1 truncate">Luna Eclipse</p>
+                        <p id="np-album" class="text-xs text-zinc-400 mt-0.5 truncate">Album: Afterglow Sessions</p>
+                    </div>
+                    <button id="np-like-btn" onclick="toggleCurrentLike()" class="ripple-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-pink-400 shrink-0" title="Toggle Favorite (L)">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Smooth Canvas Audio Visualizer -->
+                <div class="w-full mt-5 h-14 rounded-2xl bg-black/25 border border-white/5 px-3 py-2 flex items-center justify-center backdrop-blur-sm">
+                    <canvas id="visualizer-canvas" class="w-full h-full block"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Column: Scrollable Live Synced Lyrics / Up Next Queue -->
+            <div class="lg:col-span-7 h-[420px] lg:h-full flex flex-col min-h-0 relative">
+                <!-- Lyrics Panel -->
+                <div id="np-lyrics-panel" class="flex-1 overflow-y-auto lyrics-mask px-2 sm:px-6 py-24 space-y-6 scroll-smooth">
+                    <!-- Synced lyric lines injected dynamically -->
+                </div>
+
+                <!-- Floating "Current Lyrics" Pill when user manually scrolls lyrics -->
+                <button id="sync-lyrics-pill" onclick="resumeAutoScroll()" class="hidden ripple-btn absolute bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500 text-zinc-950 font-bold text-xs shadow-xl shadow-emerald-500/30 hover:bg-emerald-400">
+                    <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
+                    Current Lyrics
+                </button>
+
+                <!-- Up Next Queue Panel (Reorder / Remove / Play) -->
+                <div id="np-queue-panel" class="hidden flex-1 overflow-y-auto px-2 sm:px-4 py-2 space-y-2">
+                    <!-- Queue items injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide-over Mini Queue Drawer (accessible from Bottom Player) -->
+    <aside id="mini-queue-drawer" class="drawer-closed fixed top-0 right-0 bottom-24 z-50 w-full max-w-sm bg-surface-800/95 backdrop-blur-2xl border-l border-white/10 shadow-2xl flex flex-col">
+        <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="list-music" class="w-4 h-4 text-emerald-400"></i>
+                <h3 class="text-sm font-bold text-white">Up Next Queue</h3>
+            </div>
+            <button onclick="toggleMiniQueue(false)" class="ripple-btn p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div id="mini-queue-list" class="flex-1 overflow-y-auto p-3 space-y-2">
+            <!-- Mini queue items injected via JS -->
+        </div>
+    </aside>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcuts-modal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onclick="toggleShortcutsModal(false)">
+        <div onclick="event.stopPropagation()" class="w-full max-w-md rounded-3xl bg-surface-800 border border-white/10 shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="keyboard" class="w-5 h-5 text-emerald-400"></i>
+                    <h3 class="font-bold text-white">Keyboard Shortcuts</h3>
+                </div>
+                <button onclick="toggleShortcutsModal(false)" class="ripple-btn p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Play / Pause</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">Space</kbd></div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Seek ±5s</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">← / →</kbd></div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Volume ±5%</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">↑ / ↓</kbd></div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Next / Prev</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">N / P</kbd></div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Favorite</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">L</kbd></div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Mute</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">M</kbd></div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Now Playing</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">F</kbd></div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/5"><span class="text-zinc-300">Search</span><kbd class="px-2 py-0.5 rounded bg-black/50 border border-white/10 text-xs font-mono text-emerald-300">/</kbd></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings & Themes Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-[75] bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onclick="toggleSettingsModal(false)">
+        <div onclick="event.stopPropagation()" class="w-full max-w-lg rounded-3xl bg-surface-800 border border-white/10 shadow-2xl overflow-hidden transition-all">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="settings" class="w-5 h-5" style="color: var(--accent);"></i>
+                    <h3 class="font-bold text-white text-base">Settings & Personalization</h3>
+                </div>
+                <button onclick="toggleSettingsModal(false)" class="ripple-btn p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+                <!-- Display Name Input -->
+                <div class="space-y-2">
+                    <label for="display-name-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Display Name</label>
+                    <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="display-name-input"
+                            maxlength="30"
+                            placeholder="Enter your name..."
+                            class="flex-1 bg-surface-900 border border-white/10 focus:ring-2 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-all"
+                        >
+                        <button onclick="saveDisplayName()" class="ripple-btn px-4 py-2.5 rounded-xl font-semibold text-xs text-white shadow-md transition-all" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+                            Save
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-zinc-500">Shown in your time-based greeting and sidebar profile.</p>
+                </div>
+
+                <!-- Theme Selector Swatches -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Color Theme</span>
+                        <span id="active-theme-label" class="text-xs font-semibold" style="color: var(--accent);">Midnight Dark</span>
+                    </div>
+                    <div id="theme-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Swatch cards injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-28 right-4 sm:right-6 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Hidden YouTube IFrame Player (Audio-Only Playback) -->
+    <!-- Kept visible at 200x200 behind a tiny transparent wrapper so Chrome/Edge do not throttle playback -->
+    <div id="yt-audio-container" class="fixed bottom-24 right-2 w-[200px] h-[200px] overflow-hidden pointer-events-none z-0 opacity-[0.01]" aria-hidden="true">
+        <div id="yt-player"></div>
+    </div>
+
+    <!-- Fixed Bottom Audio Player Bar -->
+    <footer class="fixed bottom-0 inset-x-0 h-24 bg-surface-800/95 backdrop-blur-2xl border-t border-white/10 px-4 sm:px-6 flex items-center justify-between gap-4 z-50">
+        
+        <!-- Currently Playing Track Info (Click to open Now Playing) -->
+        <div class="flex items-center gap-3.5 w-1/3 min-w-[140px]">
+            <div onclick="openNowPlaying()" class="flex items-center gap-3.5 min-w-0 cursor-pointer group" title="Open Now Playing & Lyrics (F)">
+                <div id="player-cover" class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-600 to-emerald-500 flex items-center justify-center shadow-lg shrink-0 transition-all duration-300 group-hover:scale-105">
+                    <i id="player-cover-icon" data-lucide="music-2" class="w-6 h-6 text-white/90"></i>
+                </div>
+                <div class="min-w-0">
+                    <p id="player-title" class="text-sm font-semibold text-white truncate group-hover:text-emerald-300 transition-colors">Midnight Horizon</p>
+                    <p id="player-artist" class="text-xs text-zinc-400 truncate">Luna Eclipse</p>
+                </div>
+            </div>
+            <button id="player-like-btn" onclick="toggleCurrentLike()" class="ripple-btn hidden sm:flex p-2 text-zinc-400 hover:text-pink-500 transition-colors rounded-lg" title="Favorite (L)">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Center Controls & Progress Bar -->
+        <div class="flex flex-col items-center gap-1.5 flex-1 max-w-xl">
+            <div class="flex items-center gap-3 sm:gap-5">
+                <button id="shuffle-btn" onclick="toggleShuffle()" class="ripple-btn hidden sm:flex p-2 text-zinc-400 hover:text-white rounded-lg" title="Shuffle">
+                    <i data-lucide="shuffle" class="w-4 h-4"></i>
+                </button>
+                <button onclick="prevTrack()" class="ripple-btn p-2 text-zinc-400 hover:text-white rounded-lg" title="Previous (P)">
+                    <i data-lucide="skip-back" class="w-5 h-5 fill-current"></i>
+                </button>
+                <button id="play-pause-btn" onclick="togglePlayPause()" class="ripple-btn w-11 h-11 rounded-full bg-white text-surface-900 hover:scale-105 flex items-center justify-center shadow-lg shadow-white/15" title="Play / Pause (Space)">
+                    <i id="play-icon" data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                </button>
+                <button onclick="nextTrack()" class="ripple-btn p-2 text-zinc-400 hover:text-white rounded-lg" title="Next (N)">
+                    <i data-lucide="skip-forward" class="w-5 h-5 fill-current"></i>
+                </button>
+                <button id="repeat-btn" onclick="toggleRepeat()" class="ripple-btn hidden sm:flex p-2 text-zinc-400 hover:text-white rounded-lg" title="Repeat">
+                    <i id="repeat-icon" data-lucide="repeat" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Seek Slider with Hover Floating Timestamp Tooltip -->
+            <div class="w-full flex items-center gap-2.5 text-[11px] font-medium text-zinc-400 tabular-nums">
+                <span id="current-time">0:00</span>
+                <div id="seek-wrapper" class="relative flex-1 flex items-center py-1">
+                    <div id="seek-tooltip" class="opacity-0 pointer-events-none absolute -top-7 -translate-x-1/2 px-2 py-0.5 rounded-md bg-surface-900 border border-white/15 text-[10px] font-semibold text-emerald-300 shadow-lg whitespace-nowrap">0:00</div>
+                    <input type="range" id="seek-slider" min="0" max="100" value="0" step="0.1" class="w-full h-1.5" style="--fill: 0%;">
+                </div>
+                <span id="total-duration">3:42</span>
+            </div>
+        </div>
+
+        <!-- Right Controls: Queue, Expand, Volume -->
+        <div class="hidden md:flex items-center justify-end gap-2 w-1/4">
+            <button onclick="toggleMiniQueue()" class="ripple-btn p-2 text-zinc-400 hover:text-emerald-400 rounded-lg" title="Toggle Queue Drawer">
+                <i data-lucide="list-music" class="w-4 h-4"></i>
+            </button>
+            <button onclick="toggleNowPlaying()" id="expand-np-btn" class="ripple-btn p-2 text-zinc-400 hover:text-emerald-400 rounded-lg" title="Expand Now Playing & Lyrics (F)">
+                <i id="expand-np-icon" data-lucide="maximize-2" class="w-4 h-4"></i>
+            </button>
+            <button onclick="toggleMute()" id="volume-btn" class="ripple-btn p-2 text-zinc-400 hover:text-white rounded-lg" title="Mute (M)">
+                <i id="volume-icon" data-lucide="volume-2" class="w-5 h-5"></i>
+            </button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.6" class="w-24 lg:w-28" style="--fill: 60%;">
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        // --- YouTube IFrame Player API (Audio-Only Backend Integration) ---
+        let ytPlayer = null;
+        let isYtReady = false;
+        let pendingVideoId = null;
+
+        // Called automatically by YouTube IFrame API script
+        window.onYouTubeIframeAPIReady = function () {
+            ytPlayer = new YT.Player('yt-player', {
+                height: '200',
+                width: '200',
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    modestbranding: 1,
+                    playsinline: 1,
+                    rel: 0,
+                    origin: window.location.origin
+                },
+                events: {
+                    onReady: () => {
+                        isYtReady = true;
+                        const vol = parseFloat(document.getElementById('volume-slider').value) * 100;
+                        ytPlayer.setVolume(vol);
+                        if (pendingVideoId) {
+                            ytPlayer.loadVideoById(pendingVideoId);
+                            pendingVideoId = null;
+                        }
+                    },
+                    onStateChange: (event) => {
+                        if (event.data === YT.PlayerState.ENDED) {
+                            nextTrack();
+                        } else if (event.data === YT.PlayerState.PLAYING) {
+                            isPlaying = true;
+                            startProgressTimer();
+                            updatePlayerUI();
+                            renderTracks();
+                        } else if (event.data === YT.PlayerState.PAUSED) {
+                            isPlaying = false;
+                            clearInterval(progressInterval);
+                            updatePlayerUI();
+                            renderTracks();
+                        }
+                    },
+                    onError: (event) => {
+                        console.warn('YouTube Player error code:', event.data);
+                        showToast('This track cannot be embedded — skipping...', 'alert-circle');
+                        setTimeout(() => nextTrack(), 1200);
+                    }
+                }
+            });
+        };
+
+        /**
+         * Fetches recommended tracks from the Express backend (/api/recommendations)
+         * and merges/replaces them in the SoundWave library when available.
+         */
+        async function loadYouTubeRecommendations(seed = 'lofi synthwave chill beats') {
+            try {
+                const res = await fetch(`/api/recommendations?q=${encodeURIComponent(seed)}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.tracks && data.tracks.length > 0) {
+                    applyBackendTracks(data.tracks, `Loaded ${data.tracks.length} YouTube recommendations`);
+                }
+            } catch (err) {
+                console.warn('Backend unavailable — using built-in offline tracks.', err);
+            }
+        }
+
+        /**
+         * Searches YouTube via the Express backend (/api/search?q=...)
+         */
+        let searchDebounceTimer = null;
+        let isShowingBackendResults = false;
+
+        async function searchYouTubeBackend(query) {
+            if (!query) {
+                isShowingBackendResults = false;
+                loadYouTubeRecommendations();
+                return;
+            }
+            try {
+                const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.tracks && data.tracks.length > 0) {
+                    isShowingBackendResults = true;
+                    activeFilter = 'All';
+                    document.querySelectorAll('.filter-pill').forEach(p => {
+                        p.classList.toggle('active', p.dataset.filter === 'All');
+                    });
+                    applyBackendTracks(data.tracks, `Found ${data.tracks.length} results for "${query}"`);
+                } else {
+                    isShowingBackendResults = false;
+                    renderTracks();
+                }
+            } catch (err) {
+                console.warn('YouTube search request failed — filtering local tracks.', err);
+                isShowingBackendResults = false;
+                renderTracks();
+            }
+        }
+
+        function applyBackendTracks(ytTracks, toastMsg) {
+            tracks.length = 0;
+            ytTracks.forEach((t, i) => {
+                tracks.push({
+                    ...t,
+                    id: i,
+                    chord: [196.00, 246.94, 293.66],
+                    lyrics: t.lyrics || [
+                        { time: 0, text: `Playing audio from YouTube: ${t.title}` },
+                        { time: 15, text: `Artist: ${t.artist}` },
+                        { time: 30, text: `Audio-only streaming via YouTube IFrame Player API` }
+                    ]
+                });
+            });
+            queue = tracks.map(t => t.id);
+            currentTrackIndex = 0;
+            renderTracks();
+            renderQueuePanels();
+            updatePlayerUI();
+            if (toastMsg) showToast(toastMsg, 'radio');
+        }
+
+        function playCurrentAudio(track) {
+            if (track.videoId) {
+                stopSynthTone();
+                if (isYtReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+                    const vol = Math.round(parseFloat(document.getElementById('volume-slider').value) * 100);
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(vol);
+                    ytPlayer.loadVideoById({ videoId: track.videoId, startSeconds: 0 });
+                } else {
+                    pendingVideoId = track.videoId;
+                    showToast('Initializing YouTube audio player...', 'loader');
+                }
+            } else {
+                startSynthTone(track);
+            }
+        }
+
+        function pauseCurrentAudio(track) {
+            if (track && track.videoId && isYtReady && ytPlayer) {
+                ytPlayer.pauseVideo();
+            } else {
+                stopSynthTone();
+            }
+        }
+
+        // --- Curated Tracks Dataset (Offline Fallback) ---
+        const tracks = [
+            {
+                id: 0,
+                title: "Midnight Horizon",
+                artist: "Luna Eclipse",
+                album: "Afterglow Sessions",
+                genre: "Synthwave",
+                durationSec: 222,
+                durationStr: "3:42",
+                gradient: "from-purple-600 via-fuchsia-600 to-emerald-500",
+                icon: "moon-star",
+                chord: [196.00, 246.94, 293.66],
+                liked: true,
+                lyrics: [
+                    { time: 0, text: "Soft neon glows across the empty street" },
+                    { time: 18, text: "We chase the echo of a distant beat" },
+                    { time: 38, text: "Midnight horizon turning silver blue" },
+                    { time: 58, text: "Every quiet signal leads me back to you" },
+                    { time: 80, text: "Hold the silence while the city sleeps" },
+                    { time: 102, text: "Through the static, every promise keeps" },
+                    { time: 126, text: "Windows open to the velvet sky" },
+                    { time: 150, text: "Watch the constellations slowly drift on by" },
+                    { time: 176, text: "No need to hurry when the night is wide" },
+                    { time: 200, text: "Fading gently with the morning tide" }
+                ]
+            },
+            {
+                id: 1,
+                title: "Neon Rain",
+                artist: "Cyber Drift",
+                album: "Chrome Reflections",
+                genre: "Synthwave",
+                durationSec: 198,
+                durationStr: "3:18",
+                gradient: "from-pink-600 via-rose-500 to-purple-700",
+                icon: "cloud-lightning",
+                chord: [174.61, 220.00, 261.63],
+                liked: false,
+                lyrics: [
+                    { time: 0, text: "Drops of amber fall on glass and steel" },
+                    { time: 16, text: "Electric colors make the shadows real" },
+                    { time: 34, text: "Neon rain washes out the noise" },
+                    { time: 52, text: "Left with rhythm and a steady voice" },
+                    { time: 74, text: "Headlights shimmer on the boulevard" },
+                    { time: 96, text: "Every turn feels like a brand new start" },
+                    { time: 118, text: "Through the mist the radio plays low" },
+                    { time: 142, text: "Tracing highways where the dreamers go" },
+                    { time: 168, text: "Until the clouds begin to clear away" },
+                    { time: 184, text: "We stay suspended in the silver spray" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Coffee & Code",
+                artist: "Pixel Beats",
+                album: "Lo-Fi Workspace",
+                genre: "Lo-Fi",
+                durationSec: 165,
+                durationStr: "2:45",
+                gradient: "from-emerald-500 via-teal-600 to-cyan-700",
+                icon: "coffee",
+                chord: [220.00, 261.63, 329.63],
+                liked: true,
+                lyrics: [
+                    { time: 0, text: "Warm ceramic cup beside the keys" },
+                    { time: 16, text: "Cursor blinking in the evening breeze" },
+                    { time: 34, text: "Raindrops tapping softly on the pane" },
+                    { time: 52, text: "Mellow chords untangling my brain" },
+                    { time: 72, text: "One more line before I call it night" },
+                    { time: 92, text: "Screen is glowing with a gentle light" },
+                    { time: 114, text: "Vinyl crackle keeps the tempo slow" },
+                    { time: 134, text: "Watch the quiet hours come and go" },
+                    { time: 150, text: "Save the progress, breathe and take it in" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Astral Drift",
+                artist: "Nova Echo",
+                album: "Zero Gravity",
+                genre: "Ambient",
+                durationSec: 254,
+                durationStr: "4:14",
+                gradient: "from-indigo-600 via-blue-600 to-cyan-500",
+                icon: "sparkles",
+                chord: [164.81, 207.65, 246.94],
+                liked: false,
+                lyrics: [
+                    { time: 0, text: "Weightless drifting past the outer ring" },
+                    { time: 24, text: "Listening to what the orbits sing" },
+                    { time: 50, text: "Pale blue horizon glowing far below" },
+                    { time: 78, text: "Time moves gently where the comets go" },
+                    { time: 108, text: "Suspended softly in a sea of light" },
+                    { time: 138, text: "No heavy edges in the endless night" },
+                    { time: 168, text: "Breathing slow with every distant star" },
+                    { time: 198, text: "Finding peace exactly where we are" },
+                    { time: 228, text: "Floating back into a quiet dream" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Velvet Sunset",
+                artist: "Solstice",
+                album: "Golden Hour Tapes",
+                genre: "Lo-Fi",
+                durationSec: 189,
+                durationStr: "3:09",
+                gradient: "from-amber-500 via-orange-600 to-rose-600",
+                icon: "sun",
+                chord: [246.94, 293.66, 369.99],
+                liked: false,
+                lyrics: [
+                    { time: 0, text: "Amber light spills over rooftops tall" },
+                    { time: 18, text: "Painted shadows leaning on the wall" },
+                    { time: 38, text: "Velvet sunset melting into gold" },
+                    { time: 58, text: "Quiet stories waiting to be told" },
+                    { time: 80, text: "Footsteps echo down the quiet lane" },
+                    { time: 102, text: "Warm wind humming an old refrain" },
+                    { time: 126, text: "Close your eyes and let the evening stay" },
+                    { time: 150, text: "Softly fading out the busy day" },
+                    { time: 170, text: "Dusk arrives in shades of rose and blue" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Digital Pulse",
+                artist: "Vector Wave",
+                album: "Circuit Dreams",
+                genre: "Synthwave",
+                durationSec: 210,
+                durationStr: "3:30",
+                gradient: "from-violet-600 via-purple-600 to-indigo-700",
+                icon: "zap",
+                chord: [146.83, 185.00, 220.00],
+                liked: false,
+                lyrics: [
+                    { time: 0, text: "Heartbeat synced to analog delay" },
+                    { time: 20, text: "Bright reflections guide us on our way" },
+                    { time: 42, text: "Digital pulse running through the air" },
+                    { time: 64, text: "Signals meeting from everywhere" },
+                    { time: 88, text: "Hold the frequency, steady and bright" },
+                    { time: 112, text: "Carving pathways through the neon night" },
+                    { time: 138, text: "Low bass humming underneath the floor" },
+                    { time: 162, text: "Always reaching for a little more" },
+                    { time: 186, text: "Echoes settle as the waveform clears" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Quiet Forest",
+                artist: "Moss & Mist",
+                album: "Canopy Echoes",
+                genre: "Ambient",
+                durationSec: 276,
+                durationStr: "4:36",
+                gradient: "from-green-600 via-emerald-600 to-teal-800",
+                icon: "trees",
+                chord: [130.81, 164.81, 196.00],
+                liked: false,
+                lyrics: [
+                    { time: 0, text: "Morning mist winds through the cedar trees" },
+                    { time: 26, text: "Gentle whispers carried on the breeze" },
+                    { time: 54, text: "Sunlight filters through a canopy of green" },
+                    { time: 84, text: "Stillness settles deep into the scene" },
+                    { time: 116, text: "Moss beneath our quiet footsteps grows" },
+                    { time: 148, text: "A distant stream softly over pebbles flows" },
+                    { time: 180, text: "Leave the rushing world far behind" },
+                    { time: 212, text: "Let the silence soothe a tired mind" },
+                    { time: 244, text: "Deep roots anchored steady in the ground" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Starlight Highway",
+                artist: "Prism Drive",
+                album: "Nightscape",
+                genre: "Synthwave",
+                durationSec: 204,
+                durationStr: "3:24",
+                gradient: "from-fuchsia-600 via-purple-600 to-blue-600",
+                icon: "radio",
+                chord: [261.63, 329.63, 392.00],
+                liked: false,
+                lyrics: [
+                    { time: 0, text: "Open road beneath a painted sky" },
+                    { time: 18, text: "Silver mile markers flashing by" },
+                    { time: 38, text: "Starlight highway stretching out ahead" },
+                    { time: 58, text: "Words of wonder quietly unsaid" },
+                    { time: 80, text: "Windows down and turning up the sound" },
+                    { time: 102, text: "Nothing missing, everything is found" },
+                    { time: 126, text: "Chasing twilight till it meets the dawn" },
+                    { time: 150, text: "Every shadow softly almost gone" },
+                    { time: 176, text: "Cruise in rhythm with the radio glow" }
+                ]
+            }
+        ];
+
+        // --- App State ---
+        let currentTrackIndex = 0;
+        let queue = tracks.map(t => t.id); // Up Next track IDs
+        let isPlaying = false;
+        let isShuffle = false;
+        let repeatMode = 0; // 0 = off, 1 = all, 2 = one
+        let currentTime = 0;
+        let progressInterval = null;
+        let activeView = 'home';
+        let activeFilter = 'All';
+        let searchQuery = '';
+        let previousVolume = 0.6;
+        let isNowPlayingOpen = false;
+        let isMiniQueueOpen = false;
+        let activeNpTab = 'lyrics';
+        let lastActiveLyricIndex = -1;
+        let isAutoScrollEnabled = true;
+        let isProgrammaticScroll = false;
+        let programmaticScrollTimer = null;
+        let activeAmbientLayer = 'a';
+
+        // --- Themes & User Personalization ---
+        const themes = [
+            { id: 'midnight', name: 'Midnight Dark', desc: 'Deep obsidian & emerald', colors: ['#09090b', '#1c1c24', '#10b981', '#8b5cf6'] },
+            { id: 'ocean', name: 'Ocean Deep', desc: 'Abyssal navy & cyan', colors: ['#04131d', '#0e2c3e', '#06b6d4', '#0284c7'] },
+            { id: 'sunset', name: 'Sunset Ember', desc: 'Warm charcoal & coral', colors: ['#140c10', '#2d1a21', '#f97316', '#e11d48'] },
+            { id: 'forest', name: 'Forest Lo-Fi', desc: 'Muted moss & sage mint', colors: ['#09120d', '#182e22', '#4ade80', '#14b8a6'] },
+            { id: 'light', name: 'Clean Light', desc: 'Crisp alabaster & indigo', colors: ['#f4f5f7', '#ffffff', '#6366f1', '#10b981'] }
+        ];
+        let currentTheme = localStorage.getItem('soundwave_theme') || 'midnight';
+        let userName = localStorage.getItem('soundwave_username') || 'Alex Rivera';
+
+        function applyTheme(themeId, notify = false) {
+            const theme = themes.find(t => t.id === themeId) || themes[0];
+            currentTheme = theme.id;
+            document.documentElement.setAttribute('data-theme', theme.id);
+            localStorage.setItem('soundwave_theme', theme.id);
+            const label = document.getElementById('active-theme-label');
+            if (label) label.textContent = theme.name;
+            renderThemeSwatches();
+            if (notify) showToast(`Theme switched to ${theme.name}`, 'palette');
+        }
+
+        function renderThemeSwatches() {
+            const grid = document.getElementById('theme-grid');
+            if (!grid) return;
+            grid.innerHTML = themes.map(t => {
+                const isActive = t.id === currentTheme;
+                return `
+                    <button
+                        type="button"
+                        onclick="applyTheme('${t.id}', true)"
+                        class="theme-swatch ripple-btn ${isActive ? 'active' : ''} flex items-center justify-between gap-3 p-3 rounded-2xl bg-surface-900/70 border border-white/10 text-left cursor-pointer"
+                    >
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-white truncate">${t.name}</p>
+                            <p class="text-[11px] text-zinc-400 truncate">${t.desc}</p>
+                            <div class="flex items-center gap-1.5 mt-2">
+                                ${t.colors.map(c => `<span class="w-4 h-4 rounded-full border border-white/20 shadow-sm" style="background-color: ${c};"></span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${isActive ? 'bg-emerald-500 text-white' : 'bg-white/5 text-transparent'}" style="${isActive ? 'background-color: var(--accent);' : ''}">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleSettingsModal(show) {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.toggle('hidden', !show);
+            if (show) {
+                document.getElementById('display-name-input').value = userName;
+                renderThemeSwatches();
+            }
+        }
+
+        function saveDisplayName() {
+            const input = document.getElementById('display-name-input');
+            const val = input.value.trim();
+            if (!val) {
+                showToast('Please enter a valid name', 'alert-circle');
+                return;
+            }
+            userName = val;
+            localStorage.setItem('soundwave_username', userName);
+            updateGreeting();
+            showToast(`Greeting updated for ${userName}`, 'user-check');
+        }
+
+        function updateGreeting() {
+            const now = new Date();
+            const hour = now.getHours();
+            let prefix = 'Good morning';
+            if (hour >= 5 && hour < 12) prefix = 'Good morning';
+            else if (hour >= 12 && hour < 17) prefix = 'Good afternoon';
+            else if (hour >= 17 && hour < 21) prefix = 'Good evening';
+            else prefix = 'Good night';
+
+            const heading = document.getElementById('greeting-heading');
+            if (heading) {
+                heading.innerHTML = `${prefix}, <span id="greeting-username" class="underline decoration-dotted decoration-2 underline-offset-4 group-hover:opacity-80 transition-opacity" style="color: var(--accent);">${userName}</span>`;
+            }
+
+            const dateStr = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+            const sub = document.getElementById('greeting-subtitle');
+            if (sub) sub.textContent = `${dateStr} • Ready for your next favorite track?`;
+
+            const sideName = document.getElementById('sidebar-user-name');
+            if (sideName) sideName.textContent = userName;
+
+            const avatar = document.getElementById('user-avatar-initials');
+            if (avatar) {
+                const parts = userName.trim().split(/\s+/);
+                avatar.textContent = (parts.length > 1 ? parts[0][0] + parts[1][0] : userName.slice(0, 2)).toUpperCase();
+            }
+        }
+
+        // --- Toast Notifications ---
+        function showToast(message, iconName = 'check-circle') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast-enter flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-surface-800/95 backdrop-blur-xl border border-white/15 text-xs font-semibold text-white shadow-2xl pointer-events-auto';
+            el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(el);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                el.classList.remove('toast-enter');
+                el.classList.add('toast-exit');
+                setTimeout(() => el.remove(), 260);
+            }, 2200);
+        }
+
+        // --- Ripple Effect on .ripple-btn ---
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.ripple-btn');
+            if (!btn) return;
+            const rect = btn.getBoundingClientRect();
+            const circle = document.createElement('span');
+            const size = Math.max(rect.width, rect.height);
+            circle.style.width = circle.style.height = `${size}px`;
+            circle.style.left = `${e.clientX - rect.left - size / 2}px`;
+            circle.style.top = `${e.clientY - rect.top - size / 2}px`;
+            circle.className = 'ripple-circle';
+            btn.appendChild(circle);
+            setTimeout(() => circle.remove(), 550);
+        });
+
+        // --- Web Audio API Synthesizer (Offline-safe ambient tones) ---
+        let audioCtx = null;
+        let masterGain = null;
+        let oscillators = [];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = parseFloat(document.getElementById('volume-slider').value) * 0.15;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function startSynthTone(track) {
+            stopSynthTone();
+            initAudioContext();
+
+            track.chord.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const oscGain = audioCtx.createGain();
+                osc.type = idx === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.detune.setValueAtTime((idx - 1) * 6, audioCtx.currentTime);
+                oscGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                oscGain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.5 : 0.2, audioCtx.currentTime + 0.8);
+                osc.connect(oscGain);
+                oscGain.connect(masterGain);
+                osc.start();
+                oscillators.push({ osc, oscGain });
+            });
+        }
+
+        function stopSynthTone() {
+            if (!audioCtx) return;
+            oscillators.forEach(({ osc, oscGain }) => {
+                try {
+                    oscGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } catch (e) {}
+            });
+            oscillators = [];
+        }
+
+        // --- Smooth Canvas Audio Visualizer ---
+        let vizPhase = 0;
+        function renderVisualizer() {
+            const canvas = document.getElementById('visualizer-canvas');
+            if (canvas) {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+                        canvas.width = Math.floor(rect.width * dpr);
+                        canvas.height = Math.floor(rect.height * dpr);
+                    }
+                    const ctx = canvas.getContext('2d');
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.clearRect(0, 0, rect.width, rect.height);
+
+                    const barCount = 32;
+                    const gap = 4;
+                    const barWidth = Math.max(2, (rect.width - gap * (barCount - 1)) / barCount);
+                    const grad = ctx.createLinearGradient(0, 0, rect.width, 0);
+                    grad.addColorStop(0, '#a855f7');
+                    grad.addColorStop(0.5, '#10b981');
+                    grad.addColorStop(1, '#2dd4bf');
+                    ctx.fillStyle = grad;
+
+                    vizPhase += isPlaying ? 0.08 : 0.012;
+
+                    for (let i = 0; i < barCount; i++) {
+                        const centerWeight = 1 - Math.abs((i - barCount / 2) / (barCount / 2)) * 0.5;
+                        const wave = Math.sin(vizPhase + i * 0.42) * 0.5 + 0.5;
+                        const wave2 = Math.cos(vizPhase * 0.7 - i * 0.25) * 0.5 + 0.5;
+                        const energy = isPlaying ? (0.2 + 0.8 * wave * wave2 * centerWeight) : 0.14;
+                        const barH = Math.max(4, energy * (rect.height - 6));
+                        const x = i * (barWidth + gap);
+                        const y = (rect.height - barH) / 2;
+
+                        ctx.beginPath();
+                        ctx.roundRect(x, y, barWidth, barH, 999);
+                        ctx.fill();
+                    }
+                }
+            }
+            requestAnimationFrame(renderVisualizer);
+        }
+
+        // --- Format Time Utility ---
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function updateSliderFill(slider) {
+            const min = parseFloat(slider.min) || 0;
+            const max = parseFloat(slider.max) || 100;
+            const val = parseFloat(slider.value) || 0;
+            const pct = ((val - min) / (max - min)) * 100;
+            slider.style.setProperty('--fill', `${pct}%`);
+        }
+
+        // --- Render Tracks Grid ---
+        function renderTracks() {
+            const grid = document.getElementById('tracks-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('track-count');
+
+            let filtered = tracks.filter(t => {
+                const matchesSearch = isShowingBackendResults ||
+                    t.title.toLowerCase().includes(searchQuery) ||
+                    t.artist.toLowerCase().includes(searchQuery) ||
+                    t.genre.toLowerCase().includes(searchQuery);
+
+                if (activeView === 'favorites' || activeFilter === 'Favorites') {
+                    return t.liked && matchesSearch;
+                }
+                if (activeFilter !== 'All') {
+                    return t.genre === activeFilter && matchesSearch;
+                }
+                return matchesSearch;
+            });
+
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'track' : 'tracks'}`;
+            document.getElementById('fav-count-badge').textContent = tracks.filter(t => t.liked).length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map((track, idx) => {
+                const isCurrent = track.id === currentTrackIndex;
+                const isActivePlaying = isCurrent && isPlaying;
+
+                return `
+                    <div 
+                        onclick="playTrack(${track.id})"
+                        ondblclick="playTrack(${track.id}); openNowPlaying();"
+                        style="animation-delay: ${Math.min(idx * 45, 320)}ms;"
+                        title="Click to play • Double-click for Now Playing & Lyrics"
+                        class="track-card group relative bg-surface-800/80 hover:bg-surface-700/85 border ${isCurrent ? 'border-emerald-500/60 shadow-lg shadow-emerald-500/15' : 'border-white/5 hover:border-white/15'} rounded-2xl p-4 cursor-pointer flex flex-col gap-3.5"
+                    >
+                        <!-- Gradient Album Cover / YouTube Thumbnail -->
+                        <div class="relative aspect-square rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center overflow-hidden shadow-inner">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.22),transparent_60%)]"></div>
+                            ${track.thumbnail
+                                ? `<img src="${track.thumbnail}" alt="${track.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300 ease-spring" onerror="this.style.display='none'">`
+                                : `<i data-lucide="${track.icon}" class="w-14 h-14 text-white/90 group-hover:scale-110 transition-transform duration-300 ease-spring"></i>`
+                            }
+
+                            <!-- Hover Quick Actions Overlay -->
+                            <div class="absolute inset-0 bg-black/35 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 ${isActivePlaying ? 'opacity-100' : ''} transition-opacity duration-250 flex items-center justify-center gap-2.5">
+                                <button onclick="addToQueue(${track.id}, event)" title="Add to Queue" class="ripple-btn p-2.5 rounded-full bg-black/50 hover:bg-black/75 text-white border border-white/15 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                                    <i data-lucide="list-plus" class="w-4 h-4"></i>
+                                </button>
+                                <div class="w-12 h-12 rounded-full bg-emerald-500 text-surface-900 flex items-center justify-center shadow-xl shadow-emerald-500/35 transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                                    ${isActivePlaying
+                                        ? `<div class="flex items-end gap-1 h-4"><span class="eq-bar bg-surface-900"></span><span class="eq-bar bg-surface-900"></span><span class="eq-bar bg-surface-900"></span></div>`
+                                        : `<i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>`
+                                    }
+                                </div>
+                                <button onclick="toggleLike(${track.id}, event)" title="Favorite" class="ripple-btn p-2.5 rounded-full bg-black/50 hover:bg-black/75 ${track.liked ? 'text-pink-400' : 'text-white'} border border-white/15 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                                    <i data-lucide="heart" class="w-4 h-4 ${track.liked ? 'fill-current' : ''}"></i>
+                                </button>
+                            </div>
+
+                            <!-- Genre Pill -->
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white/90">
+                                ${track.genre}
+                            </span>
+                        </div>
+
+                        <!-- Track Info & Like Toggle -->
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <h3 class="font-semibold text-sm truncate ${isCurrent ? 'text-emerald-400' : 'text-white'}">${track.title}</h3>
+                                <p class="text-xs text-zinc-400 truncate mt-0.5">${track.artist}</p>
+                            </div>
+                            <button 
+                                onclick="toggleLike(${track.id}, event)" 
+                                class="ripple-btn p-1.5 rounded-lg hover:bg-white/10 transition-colors shrink-0 ${track.liked ? 'text-pink-500' : 'text-zinc-500 hover:text-pink-400'}"
+                                title="${track.liked ? 'Remove from Favorites' : 'Add to Favorites'}"
+                            >
+                                <i data-lucide="heart" class="w-4 h-4 ${track.liked ? 'fill-current' : ''}"></i>
+                            </button>
+                        </div>
+
+                        <!-- Footer Duration -->
+                        <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs text-zinc-500">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                ${track.durationStr}
+                            </span>
+                            ${isCurrent ? `<span class="text-[11px] font-medium text-emerald-400">${isPlaying ? 'Playing' : 'Paused'}</span>` : '<span>Stream</span>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+            updateHeroLikeButton();
+            updatePlayerLikeButton();
+        }
+
+        // --- Queue Management (Add / Reorder / Remove) ---
+        function addToQueue(trackId, event) {
+            if (event) event.stopPropagation();
+            const track = tracks[trackId];
+            if (!track) return;
+            queue.push(trackId);
+            renderQueuePanels();
+            showToast(`Added "${track.title}" to Queue`, 'list-plus');
+        }
+
+        function removeFromQueue(idx, event) {
+            if (event) event.stopPropagation();
+            if (queue.length <= 1) {
+                showToast('Queue needs at least 1 track', 'info');
+                return;
+            }
+            const removed = tracks[queue[idx]];
+            queue.splice(idx, 1);
+            renderQueuePanels();
+            showToast(`Removed "${removed.title}"`, 'trash-2');
+        }
+
+        function moveQueueItem(idx, direction, event) {
+            if (event) event.stopPropagation();
+            const target = idx + direction;
+            if (target < 0 || target >= queue.length) return;
+            const temp = queue[idx];
+            queue[idx] = queue[target];
+            queue[target] = temp;
+            renderQueuePanels();
+        }
+
+        function renderQueuePanels() {
+            document.getElementById('queue-tab-count').textContent = queue.length;
+            const html = queue.map((trackId, qIdx) => {
+                const t = tracks[trackId];
+                const isCurrent = t.id === currentTrackIndex;
+                return `
+                    <div
+                        onclick="playTrack(${t.id})"
+                        class="group flex items-center gap-3 p-2.5 rounded-2xl cursor-pointer transition-all border ${isCurrent ? 'bg-white/10 border-emerald-500/40' : 'bg-white/[0.03] hover:bg-white/[0.08] border-white/5'}"
+                    >
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${t.gradient} flex items-center justify-center shrink-0">
+                            <i data-lucide="${t.icon}" class="w-4 h-4 text-white/90"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs sm:text-sm font-semibold truncate ${isCurrent ? 'text-emerald-400' : 'text-white'}">${t.title}</p>
+                            <p class="text-[11px] text-zinc-400 truncate">${t.artist} • ${t.durationStr}</p>
+                        </div>
+                        <div class="flex items-center gap-0.5 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                            <button onclick="moveQueueItem(${qIdx}, -1, event)" class="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white ${qIdx === 0 ? 'opacity-30 pointer-events-none' : ''}" title="Move up">
+                                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="moveQueueItem(${qIdx}, 1, event)" class="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white ${qIdx === queue.length - 1 ? 'opacity-30 pointer-events-none' : ''}" title="Move down">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="removeFromQueue(${qIdx}, event)" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400" title="Remove">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const npQueue = document.getElementById('np-queue-panel');
+            const miniQueue = document.getElementById('mini-queue-list');
+            if (npQueue) npQueue.innerHTML = html;
+            if (miniQueue) miniQueue.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function toggleMiniQueue(forceState) {
+            isMiniQueueOpen = typeof forceState === 'boolean' ? forceState : !isMiniQueueOpen;
+            const drawer = document.getElementById('mini-queue-drawer');
+            drawer.classList.toggle('drawer-open', isMiniQueueOpen);
+            drawer.classList.toggle('drawer-closed', !isMiniQueueOpen);
+            if (isMiniQueueOpen) renderQueuePanels();
+        }
+
+        // --- Now Playing & Live Synced Lyrics Functions ---
+        function openNowPlaying() {
+            isNowPlayingOpen = true;
+            const np = document.getElementById('now-playing-view');
+            np.classList.remove('np-hidden');
+            np.classList.add('np-visible');
+            const expandIcon = document.getElementById('expand-np-icon');
+            if (expandIcon) expandIcon.setAttribute('data-lucide', 'minimize-2');
+            updateNowPlayingUI();
+            renderLyricsPanel(true);
+            renderQueuePanels();
+            lucide.createIcons();
+        }
+
+        function closeNowPlaying() {
+            isNowPlayingOpen = false;
+            const np = document.getElementById('now-playing-view');
+            np.classList.remove('np-visible');
+            np.classList.add('np-hidden');
+            const expandIcon = document.getElementById('expand-np-icon');
+            if (expandIcon) expandIcon.setAttribute('data-lucide', 'maximize-2');
+            lucide.createIcons();
+        }
+
+        function toggleNowPlaying() {
+            if (isNowPlayingOpen) closeNowPlaying();
+            else openNowPlaying();
+        }
+
+        function switchNpTab(tab) {
+            activeNpTab = tab;
+            const lyricsPanel = document.getElementById('np-lyrics-panel');
+            const queuePanel = document.getElementById('np-queue-panel');
+            const tabLyrics = document.getElementById('tab-lyrics');
+            const tabQueue = document.getElementById('tab-queue');
+            const syncPill = document.getElementById('sync-lyrics-pill');
+
+            if (tab === 'lyrics') {
+                lyricsPanel.classList.remove('hidden');
+                queuePanel.classList.add('hidden');
+                tabLyrics.className = 'ripple-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/15 text-white';
+                tabQueue.className = 'ripple-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+                syncActiveLyric(true);
+            } else {
+                lyricsPanel.classList.add('hidden');
+                queuePanel.classList.remove('hidden');
+                syncPill.classList.add('hidden');
+                tabQueue.className = 'ripple-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/15 text-white';
+                tabLyrics.className = 'ripple-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+                renderQueuePanels();
+            }
+        }
+
+        function crossfadeAmbientBg(gradient) {
+            const layerA = document.getElementById('np-ambient-bg-a');
+            const layerB = document.getElementById('np-ambient-bg-b');
+            if (activeAmbientLayer === 'a') {
+                layerB.className = `ambient-layer absolute inset-0 bg-gradient-to-br ${gradient} opacity-30 blur-3xl scale-125 pointer-events-none`;
+                layerA.classList.remove('opacity-30');
+                layerA.classList.add('opacity-0');
+                activeAmbientLayer = 'b';
+            } else {
+                layerA.className = `ambient-layer absolute inset-0 bg-gradient-to-br ${gradient} opacity-30 blur-3xl scale-125 pointer-events-none`;
+                layerB.classList.remove('opacity-30');
+                layerB.classList.add('opacity-0');
+                activeAmbientLayer = 'a';
+            }
+        }
+
+        function updateNowPlayingUI() {
+            const track = tracks[currentTrackIndex];
+            document.getElementById('np-title').textContent = track.title;
+            document.getElementById('np-artist').textContent = track.artist;
+            document.getElementById('np-album').textContent = `Album: ${track.album || 'SoundWave Originals'}`;
+            document.getElementById('np-genre').textContent = track.genre;
+
+            crossfadeAmbientBg(track.gradient);
+
+            const cover = document.getElementById('np-cover');
+            cover.className = `${isPlaying ? 'art-playing' : 'art-paused'} w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-3xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shadow-2xl shadow-black/60 border border-white/15 relative overflow-hidden`;
+            cover.innerHTML = track.thumbnail
+                ? `<img src="${track.thumbnail}" alt="${track.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">`
+                : `<div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.28),transparent_60%)]"></div><i id="np-cover-icon" data-lucide="${track.icon}" class="w-24 h-24 sm:w-28 sm:h-28 text-white/95 drop-shadow-lg"></i>`;
+
+            const likeBtn = document.getElementById('np-like-btn');
+            likeBtn.className = `ripple-btn p-3 rounded-2xl border transition-all shrink-0 ${track.liked ? 'bg-pink-500/20 border-pink-500/40 text-pink-400' : 'bg-white/5 hover:bg-white/10 border-white/10 text-zinc-300 hover:text-pink-400'}`;
+            likeBtn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${track.liked ? 'fill-current' : ''}"></i>`;
+            lucide.createIcons();
+        }
+
+        function renderLyricsPanel(forceScroll = false) {
+            const panel = document.getElementById('np-lyrics-panel');
+            const lyrics = tracks[currentTrackIndex].lyrics || [];
+            lastActiveLyricIndex = -1;
+            isAutoScrollEnabled = true;
+            document.getElementById('sync-lyrics-pill').classList.add('hidden');
+
+            if (lyrics.length === 0) {
+                panel.innerHTML = `<p class="text-zinc-400 text-lg">Instrumental track — no lyrics available.</p>`;
+                return;
+            }
+
+            panel.innerHTML = lyrics.map((line, idx) => `
+                <button
+                    type="button"
+                    data-lyric-index="${idx}"
+                    onclick="seekToTime(${line.time})"
+                    class="lyric-line upcoming block w-full text-left text-xl sm:text-2xl lg:text-3xl font-medium leading-snug cursor-pointer py-1"
+                >
+                    <span class="block">${line.text}</span>
+                </button>
+            `).join('');
+
+            syncActiveLyric(forceScroll);
+        }
+
+        function scrollToActiveLyric() {
+            const container = document.getElementById('np-lyrics-panel');
+            const activeEl = container ? container.querySelector('.lyric-line.active') : null;
+            if (!container || !activeEl) return;
+
+            const targetScrollTop = activeEl.offsetTop - container.clientHeight / 2 + activeEl.clientHeight / 2;
+            isProgrammaticScroll = true;
+            clearTimeout(programmaticScrollTimer);
+            container.scrollTo({
+                top: Math.max(0, targetScrollTop),
+                behavior: 'smooth'
+            });
+            programmaticScrollTimer = setTimeout(() => {
+                isProgrammaticScroll = false;
+            }, 650);
+        }
+
+        function resumeAutoScroll() {
+            isAutoScrollEnabled = true;
+            document.getElementById('sync-lyrics-pill').classList.add('hidden');
+            scrollToActiveLyric();
+        }
+
+        function syncActiveLyric(forceScroll = false) {
+            const lyrics = tracks[currentTrackIndex].lyrics || [];
+            if (lyrics.length === 0) return;
+
+            let activeIdx = 0;
+            for (let i = 0; i < lyrics.length; i++) {
+                if (currentTime >= lyrics[i].time) activeIdx = i;
+                else break;
+            }
+
+            if (activeIdx === lastActiveLyricIndex && !forceScroll) return;
+            lastActiveLyricIndex = activeIdx;
+
+            const lineEls = document.querySelectorAll('#np-lyrics-panel .lyric-line');
+            lineEls.forEach((el, idx) => {
+                el.classList.remove('active', 'past', 'upcoming');
+                if (idx < activeIdx) {
+                    el.classList.add('past');
+                } else if (idx === activeIdx) {
+                    el.classList.add('active');
+                    if (isNowPlayingOpen && activeNpTab === 'lyrics' && (isAutoScrollEnabled || forceScroll)) {
+                        scrollToActiveLyric();
+                    }
+                } else {
+                    el.classList.add('upcoming');
+                }
+            });
+        }
+
+        function seekToTime(seconds) {
+            const track = tracks[currentTrackIndex];
+            const duration = track.durationSec || 1;
+            currentTime = Math.max(0, Math.min(seconds, duration));
+            const percent = (currentTime / duration) * 100;
+            const slider = document.getElementById('seek-slider');
+            slider.value = percent;
+            updateSliderFill(slider);
+            document.getElementById('current-time').textContent = formatTime(currentTime);
+            if (track.videoId && isYtReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+                ytPlayer.seekTo(currentTime, true);
+            }
+            isAutoScrollEnabled = true;
+            document.getElementById('sync-lyrics-pill').classList.add('hidden');
+            syncActiveLyric(true);
+            if (!isPlaying) {
+                isPlaying = true;
+                playCurrentAudio(track);
+                startProgressTimer();
+                updatePlayerUI();
+                renderTracks();
+            }
+        }
+
+        // --- Player Controls ---
+        function updatePlayerUI() {
+            const track = tracks[currentTrackIndex];
+            document.getElementById('player-title').textContent = track.title;
+            document.getElementById('player-artist').textContent = track.artist;
+            document.getElementById('total-duration').textContent = track.durationStr;
+
+            const cover = document.getElementById('player-cover');
+            cover.className = `w-14 h-14 rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shadow-lg shrink-0 overflow-hidden transition-all duration-300 group-hover:scale-105`;
+            cover.innerHTML = track.thumbnail
+                ? `<img src="${track.thumbnail}" alt="${track.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">`
+                : `<i data-lucide="${track.icon}" class="w-6 h-6 text-white/90"></i>`;
+
+            const playIcon = document.getElementById('play-icon');
+            if (isPlaying) {
+                playIcon.setAttribute('data-lucide', 'pause');
+                playIcon.classList.remove('ml-0.5');
+            } else {
+                playIcon.setAttribute('data-lucide', 'play');
+                playIcon.classList.add('ml-0.5');
+            }
+
+            lucide.createIcons();
+            updatePlayerLikeButton();
+            updateNowPlayingUI();
+        }
+
+        function playTrack(index) {
+            if (currentTrackIndex === index && isPlaying) {
+                togglePlayPause();
+                return;
+            }
+            const trackChanged = currentTrackIndex !== index;
+            if (trackChanged) {
+                currentTrackIndex = index;
+                currentTime = 0;
+                const slider = document.getElementById('seek-slider');
+                slider.value = 0;
+                updateSliderFill(slider);
+                document.getElementById('current-time').textContent = '0:00';
+            }
+            isPlaying = true;
+            playCurrentAudio(tracks[currentTrackIndex]);
+            startProgressTimer();
+            updatePlayerUI();
+            if (trackChanged) {
+                renderLyricsPanel(true);
+                renderQueuePanels();
+            } else {
+                syncActiveLyric();
+            }
+            renderTracks();
+        }
+
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            const track = tracks[currentTrackIndex];
+            if (isPlaying) {
+                if (track.videoId && isYtReady && ytPlayer) {
+                    ytPlayer.playVideo();
+                } else {
+                    startSynthTone(track);
+                }
+                startProgressTimer();
+            } else {
+                pauseCurrentAudio(track);
+                clearInterval(progressInterval);
+            }
+            updatePlayerUI();
+            renderTracks();
+        }
+
+        function toggleShuffle() {
+            isShuffle = !isShuffle;
+            const btn = document.getElementById('shuffle-btn');
+            btn.className = `ripple-btn hidden sm:flex p-2 rounded-lg transition-colors ${isShuffle ? 'text-emerald-400 bg-emerald-500/15' : 'text-zinc-400 hover:text-white'}`;
+            showToast(isShuffle ? 'Shuffle On' : 'Shuffle Off', 'shuffle');
+        }
+
+        function toggleRepeat() {
+            repeatMode = (repeatMode + 1) % 3;
+            const btn = document.getElementById('repeat-btn');
+            const icon = document.getElementById('repeat-icon');
+            if (repeatMode === 0) {
+                btn.className = 'ripple-btn hidden sm:flex p-2 rounded-lg text-zinc-400 hover:text-white';
+                icon.setAttribute('data-lucide', 'repeat');
+                showToast('Repeat Off', 'repeat');
+            } else if (repeatMode === 1) {
+                btn.className = 'ripple-btn hidden sm:flex p-2 rounded-lg text-emerald-400 bg-emerald-500/15';
+                icon.setAttribute('data-lucide', 'repeat');
+                showToast('Repeat All', 'repeat');
+            } else {
+                btn.className = 'ripple-btn hidden sm:flex p-2 rounded-lg text-emerald-400 bg-emerald-500/15';
+                icon.setAttribute('data-lucide', 'repeat-1');
+                showToast('Repeat One', 'repeat-1');
+            }
+            lucide.createIcons();
+        }
+
+        function nextTrack() {
+            if (repeatMode === 2 && isPlaying) {
+                seekToTime(0);
+                return;
+            }
+            if (isShuffle) {
+                let nextIdx = currentTrackIndex;
+                while (nextIdx === currentTrackIndex && tracks.length > 1) {
+                    nextIdx = Math.floor(Math.random() * tracks.length);
+                }
+                currentTrackIndex = nextIdx;
+            } else {
+                const pos = queue.indexOf(currentTrackIndex);
+                if (pos !== -1 && pos < queue.length - 1) {
+                    currentTrackIndex = queue[pos + 1];
+                } else {
+                    currentTrackIndex = queue[0] ?? ((currentTrackIndex + 1) % tracks.length);
+                }
+            }
+            currentTime = 0;
+            const slider = document.getElementById('seek-slider');
+            slider.value = 0;
+            updateSliderFill(slider);
+            document.getElementById('current-time').textContent = '0:00';
+            if (isPlaying) playCurrentAudio(tracks[currentTrackIndex]);
+            updatePlayerUI();
+            renderLyricsPanel(true);
+            renderQueuePanels();
+            renderTracks();
+        }
+
+        function prevTrack() {
+            if (currentTime > 4) {
+                seekToTime(0);
+                return;
+            }
+            const pos = queue.indexOf(currentTrackIndex);
+            if (pos > 0) {
+                currentTrackIndex = queue[pos - 1];
+            } else {
+                currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            }
+            currentTime = 0;
+            const slider = document.getElementById('seek-slider');
+            slider.value = 0;
+            updateSliderFill(slider);
+            document.getElementById('current-time').textContent = '0:00';
+            if (isPlaying) playCurrentAudio(tracks[currentTrackIndex]);
+            updatePlayerUI();
+            renderLyricsPanel(true);
+            renderQueuePanels();
+            renderTracks();
+        }
+
+        function startProgressTimer() {
+            clearInterval(progressInterval);
+            const seekSlider = document.getElementById('seek-slider');
+            const currentTimeEl = document.getElementById('current-time');
+
+            progressInterval = setInterval(() => {
+                if (!isPlaying) return;
+                const track = tracks[currentTrackIndex];
+                const duration = track.durationSec || 1;
+                if (track.videoId && isYtReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+                    const ytTime = ytPlayer.getCurrentTime();
+                    if (!isNaN(ytTime) && ytTime >= 0) {
+                        currentTime = ytTime;
+                    }
+                } else {
+                    currentTime += 1;
+                }
+                if (currentTime >= duration) {
+                    nextTrack();
+                    return;
+                }
+                const percent = Math.min(100, (currentTime / duration) * 100);
+                seekSlider.value = percent;
+                updateSliderFill(seekSlider);
+                currentTimeEl.textContent = formatTime(currentTime);
+                syncActiveLyric();
+            }, 500);
+        }
+
+        // --- Like / Favorites Toggles ---
+        function toggleLike(id, event) {
+            if (event) event.stopPropagation();
+            const track = tracks.find(t => t.id === id);
+            if (track) {
+                track.liked = !track.liked;
+                showToast(track.liked ? `Added "${track.title}" to Favorites` : `Removed from Favorites`, 'heart');
+                updateNowPlayingUI();
+                renderTracks();
+            }
+        }
+
+        function toggleCurrentLike() {
+            toggleLike(currentTrackIndex);
+        }
+
+        function updateHeroLikeButton() {
+            const btn = document.getElementById('hero-like-btn');
+            const liked = tracks[0].liked;
+            btn.className = `ripple-btn flex items-center gap-2 px-5 py-3 rounded-2xl border text-sm font-medium transition-all ${liked ? 'bg-pink-500/20 border-pink-500/40 text-pink-300' : 'bg-white/10 hover:bg-white/15 border-white/10 text-white'}`;
+            btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-current' : ''}"></i> ${liked ? 'Favorited' : 'Favorite'}`;
+            lucide.createIcons();
+        }
+
+        function updatePlayerLikeButton() {
+            const btn = document.getElementById('player-like-btn');
+            const liked = tracks[currentTrackIndex].liked;
+            btn.className = `ripple-btn hidden sm:flex p-2 transition-colors rounded-lg ${liked ? 'text-pink-500' : 'text-zinc-400 hover:text-pink-400'}`;
+            btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-current' : ''}"></i>`;
+            lucide.createIcons();
+        }
+
+        // --- Navigation & Interactive Filter Pills ---
+        function selectGenrePill(filter) {
+            activeFilter = filter;
+            if (isNowPlayingOpen) closeNowPlaying();
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.toggle('active', p.dataset.filter === filter);
+            });
+            const title = document.getElementById('section-title');
+            const subtitle = document.getElementById('section-subtitle');
+            if (filter === 'All') {
+                title.textContent = 'Curated Tracks';
+                subtitle.textContent = 'Hover any card for quick actions • Click to stream';
+            } else if (filter === 'Favorites') {
+                title.textContent = 'Your Favorites';
+                subtitle.textContent = 'Tracks you have liked across SoundWave';
+            } else {
+                title.textContent = `${filter} Collection`;
+                subtitle.textContent = `Showing all ${filter} tracks in your library`;
+            }
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+            renderTracks();
+        }
+
+        function switchView(view) {
+            if (isNowPlayingOpen) closeNowPlaying();
+            activeView = view;
+            activeFilter = view === 'favorites' ? 'Favorites' : 'All';
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === view;
+                btn.className = `nav-btn ripple-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${isActive ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`;
+                const icon = btn.querySelector('svg');
+                if (icon) icon.classList.toggle('text-emerald-400', isActive);
+            });
+
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.toggle('active', p.dataset.filter === activeFilter);
+            });
+
+            const hero = document.getElementById('hero-banner');
+            const title = document.getElementById('section-title');
+            const subtitle = document.getElementById('section-subtitle');
+
+            if (view === 'home') {
+                hero.classList.remove('hidden');
+                title.textContent = 'Curated Tracks';
+                subtitle.textContent = 'Hover any card for quick actions • Click to stream';
+            } else if (view === 'discover') {
+                hero.classList.add('hidden');
+                title.textContent = 'Discover New Sounds';
+                subtitle.textContent = 'Handpicked electronic, lo-fi, and ambient releases';
+            } else if (view === 'playlists') {
+                hero.classList.add('hidden');
+                title.textContent = 'Mood Playlists';
+                subtitle.textContent = 'Use filter pills or sidebar playlists to explore';
+            } else if (view === 'favorites') {
+                hero.classList.add('hidden');
+                title.textContent = 'Your Favorites';
+                subtitle.textContent = 'Tracks you have liked across SoundWave';
+            }
+
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+            renderTracks();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            isShowingBackendResults = false;
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            selectGenrePill('All');
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            isShowingBackendResults = false;
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderTracks();
+            loadYouTubeRecommendations();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.toggle('hidden');
+        }
+
+        function toggleShortcutsModal(show) {
+            document.getElementById('shortcuts-modal').classList.toggle('hidden', !show);
+        }
+
+        // --- Volume Control ---
+        function setVolume(vol) {
+            const clamped = Math.max(0, Math.min(1, vol));
+            const slider = document.getElementById('volume-slider');
+            slider.value = clamped;
+            updateSliderFill(slider);
+            if (masterGain) masterGain.gain.value = clamped * 0.15;
+            if (isYtReady && ytPlayer) ytPlayer.setVolume(clamped * 100);
+            const icon = document.getElementById('volume-icon');
+            if (clamped === 0) icon.setAttribute('data-lucide', 'volume-x');
+            else if (clamped < 0.5) icon.setAttribute('data-lucide', 'volume-1');
+            else icon.setAttribute('data-lucide', 'volume-2');
+            lucide.createIcons();
+        }
+
+        function toggleMute() {
+            const slider = document.getElementById('volume-slider');
+            if (parseFloat(slider.value) > 0) {
+                previousVolume = parseFloat(slider.value);
+                setVolume(0);
+                showToast('Muted', 'volume-x');
+            } else {
+                setVolume(previousVolume || 0.6);
+                showToast('Unmuted', 'volume-2');
+            }
+        }
+
+        // --- Event Listeners ---
+        document.getElementById('browse-scroll').addEventListener('scroll', (e) => {
+            document.getElementById('top-header').classList.toggle('scrolled', e.target.scrollTop > 18);
+        });
+
+        const lyricsPanelEl = document.getElementById('np-lyrics-panel');
+        function markManualLyricScroll() {
+            if (isProgrammaticScroll || !isNowPlayingOpen || activeNpTab !== 'lyrics') return;
+            if (isAutoScrollEnabled) {
+                isAutoScrollEnabled = false;
+                document.getElementById('sync-lyrics-pill').classList.remove('hidden');
+            }
+        }
+        lyricsPanelEl.addEventListener('wheel', markManualLyricScroll, { passive: true });
+        lyricsPanelEl.addEventListener('touchmove', markManualLyricScroll, { passive: true });
+        lyricsPanelEl.addEventListener('scroll', markManualLyricScroll, { passive: true });
+
+        // Scrubbable seek bar + floating timestamp tooltip
+        const seekSlider = document.getElementById('seek-slider');
+        const seekWrapper = document.getElementById('seek-wrapper');
+        const seekTooltip = document.getElementById('seek-tooltip');
+
+        seekSlider.addEventListener('input', (e) => {
+            const duration = tracks[currentTrackIndex].durationSec;
+            const pct = parseFloat(e.target.value);
+            currentTime = Math.floor((pct / 100) * duration);
+            document.getElementById('current-time').textContent = formatTime(currentTime);
+            updateSliderFill(seekSlider);
+            syncActiveLyric(true);
+        });
+
+        seekWrapper.addEventListener('mousemove', (e) => {
+            const rect = seekWrapper.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const previewSec = Math.floor(ratio * tracks[currentTrackIndex].durationSec);
+            seekTooltip.textContent = formatTime(previewSec);
+            seekTooltip.style.left = `${ratio * 100}%`;
+            seekTooltip.style.opacity = '1';
+        });
+
+        seekWrapper.addEventListener('mouseleave', () => {
+            seekTooltip.style.opacity = '0';
+        });
+
+        document.getElementById('volume-slider').addEventListener('input', (e) => {
+            setVolume(parseFloat(e.target.value));
+        });
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+            const tag = e.target.tagName.toLowerCase();
+            const isTyping = tag === 'input' || tag === 'textarea';
+
+            if (e.key === 'Escape') {
+                toggleShortcutsModal(false);
+                toggleSettingsModal(false);
+                toggleMiniQueue(false);
+                if (isNowPlayingOpen) closeNowPlaying();
+                return;
+            }
+            if (isTyping) return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlayPause();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                seekToTime(currentTime + 5);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                seekToTime(currentTime - 5);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setVolume(parseFloat(document.getElementById('volume-slider').value) + 0.05);
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setVolume(parseFloat(document.getElementById('volume-slider').value) - 0.05);
+            } else if (e.key.toLowerCase() === 'n') {
+                nextTrack();
+            } else if (e.key.toLowerCase() === 'p') {
+                prevTrack();
+            } else if (e.key.toLowerCase() === 'l') {
+                toggleCurrentLike();
+            } else if (e.key.toLowerCase() === 'm') {
+                toggleMute();
+            } else if (e.key.toLowerCase() === 'f') {
+                toggleNowPlaying();
+            } else if (e.key === '/') {
+                e.preventDefault();
+                if (isNowPlayingOpen) closeNowPlaying();
+                document.getElementById('search-input').focus();
+            } else if (e.key === '?') {
+                toggleShortcutsModal(true);
+            }
+        });
+
+        const searchInputEl = document.getElementById('search-input');
+        searchInputEl.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            isShowingBackendResults = false;
+            document.getElementById('clear-search').classList.toggle('hidden', searchQuery === '');
+            renderTracks();
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                searchYouTubeBackend(searchQuery);
+            }, 450);
+        });
+
+        searchInputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                clearTimeout(searchDebounceTimer);
+                searchQuery = e.target.value.trim().toLowerCase();
+                if (isNowPlayingOpen) closeNowPlaying();
+                searchYouTubeBackend(searchQuery);
+            }
+        });
+
+        // --- Initialize App ---
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme(currentTheme, false);
+            updateGreeting();
+            lucide.createIcons();
+            updateSliderFill(document.getElementById('volume-slider'));
+            updateSliderFill(document.getElementById('seek-slider'));
+            updatePlayerUI();
+            renderLyricsPanel();
+            renderQueuePanels();
+            renderTracks();
+            renderVisualizer();
+            loadYouTubeRecommendations();
+        });
+    </script>
+</body>
+</html>
